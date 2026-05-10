@@ -1,0 +1,63 @@
+{% extends 'records/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="student-head">
+    <div>
+      <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+      <p><strong>Roll No:</strong> {{ student.roll_no }}</p>
+      <p><strong>Department:</strong> {{ student.department }}</p>
+      <p><strong>Semester:</strong> {{ student.semester }}</p>
+      <p><strong>CGPA:</strong> {% if student.cgpa %}{{ student.cgpa }}{% else %}-{% endif %}</p>
+    </div>
+    <div>
+      {% if student.photo %}
+      <img src="{{ student.photo.url }}" class="student-photo">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="two-column">
+  <div class="card">
+    <h3><i class="fas fa-chart-line"></i> Semester Results</h3>
+    <a class="btn" href="{% url 'add_semester' student.pk %}"><i class="fas fa-plus"></i> Add Semester Result</a>
+    <table class="nice-table">
+      <thead><tr><th>Semester</th><th>GPA</th></tr></thead>
+      <tbody>
+        {% for r in sem_results %}
+        <tr><td>{{ r.semester }}</td><td class="{% if r.gpa >= 3.5 %}gpa-high{% elif r.gpa >= 2.5 %}gpa-med{% else %}gpa-low{% endif %}">{{ r.gpa }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">No results yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-calendar-check"></i> Attendance</h3>
+    <a class="btn" href="{% url 'add_attendance' student.pk %}"><i class="fas fa-plus"></i> Add Attendance</a>
+    <table class="nice-table">
+      <thead><tr><th>Date</th><th>Present</th><th>Remarks</th></tr></thead>
+      <tbody>
+        {% for a in attendance %}
+        <tr><td>{{ a.date }}</td><td>{{ a.present }}</td><td>{{ a.remarks }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">No attendance records.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3><i class="fas fa-trophy"></i> Achievements</h3>
+  <a class="btn" href="{% url 'add_achievement' student.pk %}"><i class="fas fa-plus"></i> Add Achievement</a>
+  <ul class="achievements">
+    {% for ac in achievements %}
+      <li><strong>{{ ac.title }}</strong> ({{ ac.date }})<br>{{ ac.description }}</li>
+    {% empty %}
+      <li>No achievements recorded.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

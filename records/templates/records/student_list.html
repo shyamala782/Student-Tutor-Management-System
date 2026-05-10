@@ -1,0 +1,45 @@
+{% extends 'records/base.html' %}
+{% block content %}
+<div class="page-header">
+  <h1>Students</h1>
+  <form method="get" class="search-form">
+    <input type="text" name="q" placeholder="Search by rollno / id / name" value="{{ q }}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+<div class="card">
+  <table class="nice-table">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Sem</th>
+        <th>CGPA</th>
+        <th>Tutor</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.first_name }} {{ s.last_name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ s.semester }}</td>
+        <td class="{% if s.cgpa >= 3.5 %}gpa-high{% elif s.cgpa >= 2.5 %}gpa-med{% else %}gpa-low{% endif %}">{% if s.cgpa %}{{ s.cgpa }}{% else %}-{% endif %}</td>
+        <td>{% if s.tutor %}{{ s.tutor }}{% else %}-{% endif %}</td>
+        <td>
+          <a class="btn small" href="{% url 'student_detail' s.pk %}"><i class="fas fa-eye"></i> View</a>
+          {% if user.is_superuser %}
+          <a class="btn small ghost" href="{% url 'student_edit' s.pk %}"><i class="fas fa-edit"></i> Edit</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">No students found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

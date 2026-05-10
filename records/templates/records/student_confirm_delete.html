@@ -1,0 +1,12 @@
+{% extends 'records/base.html' %}
+{% block content %}
+<div class="card center-card">
+  <h2>Delete Student</h2>
+  <p>Are you sure you want to delete <strong>{{ student }}</strong>?</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn danger" type="submit"><i class="fas fa-trash"></i> Yes, delete</button>
+    <a class="btn ghost" href="{% url 'student_list' %}"><i class="fas fa-times"></i> Cancel</a>
+  </form>
+</div>
+{% endblock %}
+

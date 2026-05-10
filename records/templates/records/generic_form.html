@@ -1,0 +1,10 @@
+{% extends 'records/base.html' %}
+{% block content %}
+<div class="card center-card">
+  <h2>{{ title }}</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit"><i class="fas fa-save"></i> Save</button>
+  </form>
+</div>
+{% endblock %}
